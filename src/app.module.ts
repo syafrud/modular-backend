@@ -2,6 +2,9 @@ import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { BooksModule } from './modules/books/books.module.js';
+import { MembersModule } from './modules/members/members.module.js';
+import { LoansModule } from './modules/loans/loans.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -15,6 +18,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'perpustakaan-digital',
     }),
+    // Modul fitur Perpustakaan Digital (AppModule = root yang merangkai semuanya)
+    BooksModule,
+    MembersModule,
+    LoansModule,
   ],
   controllers: [AppController],
   providers: [AppService],
